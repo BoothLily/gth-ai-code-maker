@@ -2,9 +2,9 @@
   <a-layout-footer class="footer">
     <div class="footer-content">
       <p class="copyright">
-        <a href="" rel="noopener noreferrer" class="author-link">
+        <!-- <a href="" rel="noopener noreferrer" class="author-link">
           developed by gth
-        </a>
+        </a> -->
       </p>
     </div>
   </a-layout-footer>
