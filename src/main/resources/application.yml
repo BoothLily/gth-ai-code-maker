@@ -1,6 +1,8 @@
 spring:
   application:
     name: gth-ai-code-maker
+  profiles:
+    active: dev
 server:
   port: 8080
   servlet:
