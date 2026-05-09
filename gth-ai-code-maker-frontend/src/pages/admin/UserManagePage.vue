@@ -10,6 +10,8 @@
       </a-form-item>
       <a-form-item>
         <a-button type="primary" html-type="submit">搜索</a-button>
+        <a-button style="margin-left: 8px" @click="resetSearch">清空</a-button>
+        <a-button type="primary" style="margin-left: 8px" @click="goAddUser">新增用户</a-button>
       </a-form-item>
     </a-form>
     <a-divider />
@@ -28,7 +30,7 @@
 
     <template #bodyCell="{ column, record }">
       <template v-if="column.dataIndex === 'userAvatar'">
-        <a-image :src="record.userAvatar" :width="120" />
+        <a-image :src="record.userAvatar" :width="60" />
       </template>
       <template v-else-if="column.dataIndex === 'userRole'">
         <div v-if="record.userRole === 'admin'">
@@ -42,7 +44,12 @@
         {{ dayjs(record.createTime).format('YYYY-MM-DD HH:mm:ss') }}
       </template>
       <template v-else-if="column.key === 'action'">
-        <a-button danger @click="doDelete(record.id)">删除</a-button>
+        <a-space>
+          <a-button type="primary" @click="doEdit(record.id)">编辑</a-button>
+          <a-popconfirm title="确认删除吗？" ok-text="确认" cancel-text="取消" @confirm="doDelete(record.id)">
+            <a-button danger>删除</a-button>
+          </a-popconfirm>
+        </a-space>
       </template>
     </template>
 
@@ -54,6 +61,9 @@ import { SmileOutlined } from '@ant-design/icons-vue';
 import { message } from 'ant-design-vue';
 import dayjs from 'dayjs';
 import { computed, onMounted, reactive, ref } from 'vue';
+import { useRouter } from 'vue-router';
+
+const router = useRouter()
 const columns = [
   {
     title: 'id',
@@ -143,6 +153,17 @@ const doSearch = () => {
   fetchData()
 }
 
+const resetSearch = () => {
+  searchParams.userAccount = ''
+  searchParams.userName = ''
+  searchParams.pageNum = 1
+  fetchData()
+}
+
+const goAddUser = async () => {
+  await router.push('/admin/user/add')
+}
+
 // 删除数据
 const doDelete = async (id: string) => {
   if (!id) {
@@ -156,6 +177,14 @@ const doDelete = async (id: string) => {
   } else {
     message.error('删除失败')
   }
+}
+
+const doEdit = async (id: string) => {
+  if (!id) {
+    message.error('无效的用户 ID')
+    return
+  }
+  await router.push(`/admin/user/${id}/edit`)
 }
 
 </script>
