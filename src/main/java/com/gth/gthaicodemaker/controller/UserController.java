@@ -13,6 +13,8 @@ import com.gth.gthaicodemaker.model.dto.user.*;
 import com.gth.gthaicodemaker.model.vo.user.LoginUserVO;
 import com.gth.gthaicodemaker.model.vo.user.UserVO;
 import com.mybatisflex.core.paginate.Page;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -32,6 +34,7 @@ import java.util.List;
  *
  * @author gth
  */
+//@Tag(name = "用户接口")
 @RestController
 @RequestMapping("/user")
 public class UserController {
@@ -41,6 +44,7 @@ public class UserController {
     /**
      * 创建用户
      */
+    @Operation(summary = "创建用户")
     @PostMapping("/add")
     @AuthCheck(mustRole = UserConstant.ADMIN_ROLE)
     public BaseResponse<Long> addUser(@RequestBody UserAddRequest userAddRequest) {
@@ -59,6 +63,7 @@ public class UserController {
     /**
      * 根据 id 获取用户（仅管理员）
      */
+    @Operation(summary = "根据 id 获取用户")
     @GetMapping("/get")
     @AuthCheck(mustRole = UserConstant.ADMIN_ROLE)
     public BaseResponse<User> getUserById(long id) {
@@ -71,6 +76,7 @@ public class UserController {
     /**
      * 根据 id 获取包装类
      */
+    @Operation(summary = "根据 id 获取包装类")
     @GetMapping("/get/vo")
     public BaseResponse<UserVO> getUserVOById(long id) {
         BaseResponse<User> response = getUserById(id);
@@ -81,6 +87,7 @@ public class UserController {
     /**
      * 删除用户
      */
+    @Operation(summary = "删除用户")
     @PostMapping("/delete")
     @AuthCheck(mustRole = UserConstant.ADMIN_ROLE)
     public BaseResponse<Boolean> deleteUser(@RequestBody DeleteRequest deleteRequest) {
@@ -94,6 +101,7 @@ public class UserController {
     /**
      * 更新用户
      */
+    @Operation(summary = "更新用户")
     @PostMapping("/update")
     @AuthCheck(mustRole = UserConstant.ADMIN_ROLE)
     public BaseResponse<Boolean> updateUser(@RequestBody UserUpdateRequest userUpdateRequest) {
@@ -112,6 +120,7 @@ public class UserController {
      *
      * @param userQueryRequest 查询请求参数
      */
+    @Operation(summary = "分页获取用户封装列表")
     @PostMapping("/list/page/vo")
     @AuthCheck(mustRole = UserConstant.ADMIN_ROLE)
     public BaseResponse<Page<UserVO>> listUserVOByPage(@RequestBody UserQueryRequest userQueryRequest) {
@@ -134,6 +143,7 @@ public class UserController {
      * @param request HttpServletRequest
      * @return 登出结果
      */
+    @Operation(summary = "用户注销")
     @PostMapping("/logout")
     public BaseResponse<Boolean> userLogout(HttpServletRequest request) {
         ThrowUtils.throwIf(request == null, ErrorCode.PARAMS_ERROR);
@@ -148,6 +158,7 @@ public class UserController {
      * @param request HttpServletRequest
      * @return 登录用户
      */
+    @Operation(summary = "获取当前登录用户")
     @GetMapping("/get/login")
     public BaseResponse<LoginUserVO> getLoginUser(HttpServletRequest request) {
         User loginUser = userService.getLoginUser(request);
@@ -162,6 +173,7 @@ public class UserController {
      * @param request          HttpServletRequest
      * @return 登录结果
      */
+    @Operation(summary = "用户登录")
     @PostMapping("/login")
     public BaseResponse<LoginUserVO> userLogin(@RequestBody UserLoginRequest userLoginRequest, HttpServletRequest request) {
         ThrowUtils.throwIf(userLoginRequest == null, ErrorCode.PARAMS_ERROR);
@@ -178,6 +190,7 @@ public class UserController {
      * @param userRegisterRequest 用户注册请求
      * @return 注册结果
      */
+    @Operation(summary = "用户注册")
     @PostMapping("register")
     public BaseResponse<Long> userRegister(@RequestBody UserRegisterRequest userRegisterRequest) {
         ThrowUtils.throwIf(userRegisterRequest == null, ErrorCode.PARAMS_ERROR);
