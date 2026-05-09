@@ -103,17 +103,49 @@ public class UserController {
      */
     @Operation(summary = "更新用户")
     @PostMapping("/update")
-    @AuthCheck(mustRole = UserConstant.ADMIN_ROLE)
-    public BaseResponse<Boolean> updateUser(@RequestBody UserUpdateRequest userUpdateRequest) {
+    // 去掉原来的固定管理员权限注解
+    public BaseResponse<Boolean> updateUser(@RequestBody UserUpdateRequest userUpdateRequest, HttpServletRequest request) {
         if (userUpdateRequest == null || userUpdateRequest.getId() == null) {
             throw new BusinessException(ErrorCode.PARAMS_ERROR);
         }
+
+        // ========== 新增：动态权限判断 ==========
+        // 1. 获取当前登录用户
+        User loginUser = userService.getLoginUser(request);
+
+        // 2. 要修改的用户ID
+        Long updateUserId = userUpdateRequest.getId();
+
+        // 3. 判断权限：不是管理员 且 修改的不是自己 → 无权限
+        if (!UserConstant.ADMIN_ROLE.equals(loginUser.getUserRole())
+                && !updateUserId.equals(loginUser.getId())) {
+            throw new BusinessException(ErrorCode.NO_AUTH_ERROR, "无权限修改他人信息");
+        }
+        // ========== 权限判断结束 ==========
+
         User user = new User();
         BeanUtil.copyProperties(userUpdateRequest, user);
         boolean result = userService.updateById(user);
         ThrowUtils.throwIf(!result, ErrorCode.OPERATION_ERROR);
         return ResultUtils.success(true);
     }
+
+//    /**
+//     * 更新用户
+//     */
+//    @Operation(summary = "更新用户")
+//    @PostMapping("/update")
+//    @AuthCheck(mustRole = UserConstant.ADMIN_ROLE)
+//    public BaseResponse<Boolean> updateUser(@RequestBody UserUpdateRequest userUpdateRequest) {
+//        if (userUpdateRequest == null || userUpdateRequest.getId() == null) {
+//            throw new BusinessException(ErrorCode.PARAMS_ERROR);
+//        }
+//        User user = new User();
+//        BeanUtil.copyProperties(userUpdateRequest, user);
+//        boolean result = userService.updateById(user);
+//        ThrowUtils.throwIf(!result, ErrorCode.OPERATION_ERROR);
+//        return ResultUtils.success(true);
+//    }
 
     /**
      * 分页获取用户封装列表（仅管理员）
