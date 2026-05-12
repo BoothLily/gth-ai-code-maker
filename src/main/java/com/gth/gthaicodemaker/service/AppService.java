@@ -19,6 +19,25 @@ import java.util.List;
 public interface AppService extends IService<App> {
 
     /**
+     * 部署应用
+     *
+     * @param appId 应用 ID
+     * @param loginUser 登录用户
+     * @return 部署的 URL
+     */
+    String deployApp(Long appId, User loginUser);
+
+    /**
+     * 聊天生成代码
+     *
+     * @param appId 应用 ID
+     * @param message 用户消息
+     * @param loginUser 登录用户
+     * @return 生成的代码
+     */
+    Flux<String> chatToGenCode(Long appId, String message, User loginUser);
+
+    /**
      * 获取应用 VO 列表。
      *
      * @param appList
