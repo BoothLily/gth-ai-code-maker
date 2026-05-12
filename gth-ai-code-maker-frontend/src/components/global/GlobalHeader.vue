@@ -6,7 +6,7 @@
         <RouterLink to="/">
           <div class="header-left">
             <img class="logo" src="@/assets/logo.png" alt="Logo" />
-            <h1 class="site-title">AI应用代码生成</h1>
+            <h1 class="site-title">AI应用生成平台</h1>
           </div>
         </RouterLink>
       </a-col>
@@ -25,10 +25,6 @@
               </a-space>
               <template #overlay>
                 <a-menu>
-                  <a-menu-item @click="goEditProfile">
-                    <EditOutlined />
-                    编辑个人信息
-                  </a-menu-item>
                   <a-menu-item @click="doLogout">
                     <LogoutOutlined />
                     退出登录
@@ -52,7 +48,7 @@ import { useRouter } from 'vue-router'
 import { type MenuProps, message } from 'ant-design-vue'
 import { useLoginUserStore } from '@/stores/loginUser.ts'
 import { userLogout } from '@/api/userController.ts'
-import { LogoutOutlined, HomeOutlined, EditOutlined } from '@ant-design/icons-vue'
+import { LogoutOutlined, HomeOutlined } from '@ant-design/icons-vue'
 
 const loginUserStore = useLoginUserStore()
 const router = useRouter()
@@ -111,10 +107,6 @@ const handleMenuClick: MenuProps['onClick'] = (e) => {
 }
 
 // 退出登录
-const goEditProfile = async () => {
-  await router.push('/user/profile/edit')
-}
-
 const doLogout = async () => {
   const res = await userLogout()
   if (res.data.code === 0) {

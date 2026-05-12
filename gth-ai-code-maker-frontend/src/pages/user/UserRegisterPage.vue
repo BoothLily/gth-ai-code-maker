@@ -1,7 +1,6 @@
 <template>
   <div id="userRegisterPage">
     <h2 class="title">用户注册</h2>
-    <!-- <div class="desc">不写一行代码，生成完整应用</div> -->
     <a-form :model="formState" name="basic" autocomplete="off" @finish="handleSubmit">
       <a-form-item name="userAccount" :rules="[{ required: true, message: '请输入账号' }]">
         <a-input v-model:value="formState.userAccount" placeholder="请输入账号" />
@@ -20,7 +19,7 @@
         <a-input-password v-model:value="formState.checkPassword" placeholder="请确认密码" />
       </a-form-item>
       <div class="tips">
-        <!-- 已有账号直接登录 -->
+        已有账号
         <RouterLink to="/user/login">点击登录</RouterLink>
       </div>
       <a-form-item>
@@ -79,8 +78,10 @@ const handleSubmit = async (values: API.UserRegisterRequest) => {
 
 <style scoped>
 #userRegisterPage {
-  max-width: 360px;
-  margin: 0 auto;
+  background: white;
+  max-width: 720px;
+  padding: 24px;
+  margin: 24px auto;
 }
 
 .title {

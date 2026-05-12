@@ -10,60 +10,44 @@
       </a-form-item>
       <a-form-item>
         <a-button type="primary" html-type="submit">搜索</a-button>
-        <a-button style="margin-left: 8px" @click="resetSearch">清空</a-button>
-        <a-button type="primary" style="margin-left: 8px" @click="goAddUser">新增用户</a-button>
       </a-form-item>
     </a-form>
     <a-divider />
     <!-- 表格 -->
+    <a-table
+      :columns="columns"
+      :data-source="data"
+      :pagination="pagination"
+      @change="doTableChange"
+    >
+      <template #bodyCell="{ column, record }">
+        <template v-if="column.dataIndex === 'userAvatar'">
+          <a-image :src="record.userAvatar" :width="120" />
+        </template>
+        <template v-else-if="column.dataIndex === 'userRole'">
+          <div v-if="record.userRole === 'admin'">
+            <a-tag color="green">管理员</a-tag>
+          </div>
+          <div v-else>
+            <a-tag color="blue">普通用户</a-tag>
+          </div>
+        </template>
+        <template v-else-if="column.dataIndex === 'createTime'">
+          {{ dayjs(record.createTime).format('YYYY-MM-DD HH:mm:ss') }}
+        </template>
+        <template v-else-if="column.key === 'action'">
+          <a-button danger @click="doDelete(record.id)">删除</a-button>
+        </template>
+      </template>
+    </a-table>
   </div>
-
-  <a-table :columns="columns" :data-source="data" :pagination="pagination" @change="doTableChange">
-    <template #headerCell="{ column }">
-      <template v-if="column.key === 'name'">
-        <span>
-          <smile-outlined />
-          Name
-        </span>
-      </template>
-    </template>
-
-    <template #bodyCell="{ column, record }">
-      <template v-if="column.dataIndex === 'userAvatar'">
-        <a-image :src="record.userAvatar" :width="60" />
-      </template>
-      <template v-else-if="column.dataIndex === 'userRole'">
-        <div v-if="record.userRole === 'admin'">
-          <a-tag color="green">管理员</a-tag>
-        </div>
-        <div v-else>
-          <a-tag color="blue">普通用户</a-tag>
-        </div>
-      </template>
-      <template v-else-if="column.dataIndex === 'createTime'">
-        {{ dayjs(record.createTime).format('YYYY-MM-DD HH:mm:ss') }}
-      </template>
-      <template v-else-if="column.key === 'action'">
-        <a-space>
-          <a-button type="primary" @click="doEdit(record.id)">编辑</a-button>
-          <a-popconfirm title="确认删除吗？" ok-text="确认" cancel-text="取消" @confirm="doDelete(record.id)">
-            <a-button danger>删除</a-button>
-          </a-popconfirm>
-        </a-space>
-      </template>
-    </template>
-
-  </a-table>
 </template>
 <script lang="ts" setup>
-import { deleteUser, listUserVoByPage } from '@/api/userController';
-import { SmileOutlined } from '@ant-design/icons-vue';
-import { message } from 'ant-design-vue';
-import dayjs from 'dayjs';
-import { computed, onMounted, reactive, ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { computed, onMounted, reactive, ref } from 'vue'
+import { deleteUser, listUserVoByPage } from '@/api/userController.ts'
+import { message } from 'ant-design-vue'
+import dayjs from 'dayjs'
 
-const router = useRouter()
 const columns = [
   {
     title: 'id',
@@ -99,8 +83,7 @@ const columns = [
   },
 ]
 
-
-// 数据
+// 展示的数据
 const data = ref<API.UserVO[]>([])
 const total = ref(0)
 
@@ -123,11 +106,6 @@ const fetchData = async () => {
   }
 }
 
-// 页面加载时请求一次
-onMounted(() => {
-  fetchData()
-})
-
 // 分页参数
 const pagination = computed(() => {
   return {
@@ -139,29 +117,18 @@ const pagination = computed(() => {
   }
 })
 
-// 表格变化处理
-const doTableChange = (page: any) => {
+// 表格分页变化时的操作
+const doTableChange = (page: { current: number; pageSize: number }) => {
   searchParams.pageNum = page.current
   searchParams.pageSize = page.pageSize
   fetchData()
 }
 
-// 获取数据
+// 搜索数据
 const doSearch = () => {
   // 重置页码
   searchParams.pageNum = 1
   fetchData()
-}
-
-const resetSearch = () => {
-  searchParams.userAccount = ''
-  searchParams.userName = ''
-  searchParams.pageNum = 1
-  fetchData()
-}
-
-const goAddUser = async () => {
-  await router.push('/admin/user/add')
 }
 
 // 删除数据
@@ -169,24 +136,26 @@ const doDelete = async (id: string) => {
   if (!id) {
     return
   }
-  // 直接传字符串，不做转换
-  const res = await deleteUser({ id: id })
+  const res = await deleteUser({ id })
   if (res.data.code === 0) {
     message.success('删除成功')
+    // 刷新数据
     fetchData()
   } else {
     message.error('删除失败')
   }
 }
 
-const doEdit = async (id: string) => {
-  if (!id) {
-    message.error('无效的用户 ID')
-    return
-  }
-  await router.push(`/admin/user/${id}/edit`)
-}
-
+// 页面加载时请求一次
+onMounted(() => {
+  fetchData()
+})
 </script>
 
-<style scoped></style>
+<style scoped>
+#userManagePage {
+  padding: 24px;
+  background: white;
+  margin-top: 16px;
+}
+</style>
