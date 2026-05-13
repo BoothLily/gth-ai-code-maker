@@ -6,6 +6,7 @@ import com.mybatisflex.core.paginate.Page;
 import com.mybatisflex.core.query.QueryWrapper;
 import com.mybatisflex.core.service.IService;
 import com.gth.gthaicodemaker.model.entity.ChatHistory;
+import dev.langchain4j.memory.chat.MessageWindowChatMemory;
 
 import java.time.LocalDateTime;
 
@@ -15,6 +16,16 @@ import java.time.LocalDateTime;
  * @author gth
  */
 public interface ChatHistoryService extends IService<ChatHistory> {
+
+    /**
+     * 加载历史对话到记忆中
+     *
+     * @param appId          应用ID
+     * @param chatMemory     对话记忆
+     * @param maxCount       最大数量
+     * @return 加载的条数
+     */
+    int loadChatHistoryToMemory(Long appId, MessageWindowChatMemory chatMemory, int maxCount);
 
     /**
      * 分页获取对话历史列表
