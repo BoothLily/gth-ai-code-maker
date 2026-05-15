@@ -5,6 +5,7 @@ import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.util.RandomUtil;
 import cn.hutool.core.util.StrUtil;
+import com.gth.gthaicodemaker.ai.AiCodeGenTypeRoutingService;
 import com.gth.gthaicodemaker.constant.AppConstant;
 import com.gth.gthaicodemaker.core.AiCodeGeneratorFacade;
 import com.gth.gthaicodemaker.core.builder.VueProjectBuilder;
@@ -12,6 +13,7 @@ import com.gth.gthaicodemaker.core.handler.StreamHandlerExecutor;
 import com.gth.gthaicodemaker.exception.BusinessException;
 import com.gth.gthaicodemaker.exception.ErrorCode;
 import com.gth.gthaicodemaker.exception.ThrowUtils;
+import com.gth.gthaicodemaker.model.dto.app.AppAddRequest;
 import com.gth.gthaicodemaker.model.dto.app.AppQueryRequest;
 import com.gth.gthaicodemaker.model.entity.User;
 import com.gth.gthaicodemaker.model.enums.ChatHistoryMessageTypeEnum;
@@ -66,6 +68,38 @@ public class AppServiceImpl extends ServiceImpl<AppMapper, App> implements AppSe
 
     @Autowired
     private ScreenshotService screenshotService;
+
+    @Autowired
+    private AiCodeGenTypeRoutingService aiCodeGenTypeRoutingService;
+
+    /**
+     * 创建应用
+     *
+     * @param appAddRequest 应用创建请求
+     * @param loginUser 登录用户
+     * @return 应用 ID
+     */
+    @Override
+    public Long createApp(AppAddRequest appAddRequest, User loginUser) {
+        // 参数校验
+        String initPrompt = appAddRequest.getInitPrompt();
+        ThrowUtils.throwIf(StrUtil.isBlank(initPrompt), ErrorCode.PARAMS_ERROR, "初始化 prompt 不能为空");
+        // 构造入库对象
+        App app = new App();
+        BeanUtil.copyProperties(appAddRequest, app);
+        app.setUserId(loginUser.getId());
+        // 应用名称暂时为 initPrompt 前 12 位
+        app.setAppName(initPrompt.substring(0, Math.min(initPrompt.length(), 12)));
+        // 使用 AI 智能选择代码生成类型
+        CodeGenTypeEnum selectedCodeGenType = aiCodeGenTypeRoutingService.routeCodeGenType(initPrompt);
+        app.setCodeGenType(selectedCodeGenType.getValue());
+        // 插入数据库
+        boolean result = this.save(app);
+        ThrowUtils.throwIf(!result, ErrorCode.OPERATION_ERROR);
+        log.info("应用创建成功，ID: {}, 类型: {}", app.getId(), selectedCodeGenType.getValue());
+        return app.getId();
+    }
+
 
     /**
      * 删除应用时关联删除对话历史

@@ -19,6 +19,15 @@ import java.util.List;
 public interface AppService extends IService<App> {
 
     /**
+     * 创建应用
+     *
+     * @param appAddRequest 应用创建请求
+     * @param loginUser 登录用户
+     * @return 应用 ID
+     */
+    Long createApp(AppAddRequest appAddRequest, User loginUser);
+
+    /**
      * 部署应用
      *
      * @param appId 应用 ID
