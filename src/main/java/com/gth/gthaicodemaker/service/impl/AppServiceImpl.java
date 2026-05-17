@@ -6,6 +6,7 @@ import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.util.RandomUtil;
 import cn.hutool.core.util.StrUtil;
 import com.gth.gthaicodemaker.ai.AiCodeGenTypeRoutingService;
+import com.gth.gthaicodemaker.ai.AiCodeGenTypeRoutingServiceFactory;
 import com.gth.gthaicodemaker.constant.AppConstant;
 import com.gth.gthaicodemaker.core.AiCodeGeneratorFacade;
 import com.gth.gthaicodemaker.core.builder.VueProjectBuilder;
@@ -28,8 +29,8 @@ import com.mybatisflex.spring.service.impl.ServiceImpl;
 import com.gth.gthaicodemaker.model.entity.App;
 import com.gth.gthaicodemaker.mapper.AppMapper;
 import com.gth.gthaicodemaker.service.AppService;
+import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 
@@ -51,26 +52,26 @@ import java.util.stream.Collectors;
 @Slf4j
 public class AppServiceImpl extends ServiceImpl<AppMapper, App> implements AppService {
 
-    @Autowired
+    @Resource
     private UserService userService;
 
-    @Autowired
+    @Resource
     private AiCodeGeneratorFacade aiCodeGeneratorFacade;
 
-    @Autowired
+    @Resource
     private ChatHistoryService chatHistoryService;
 
-    @Autowired
+    @Resource
     private StreamHandlerExecutor streamHandlerExecutor;
 
-    @Autowired
+    @Resource
     private VueProjectBuilder vueProjectBuilder;
 
-    @Autowired
+    @Resource
     private ScreenshotService screenshotService;
 
-    @Autowired
-    private AiCodeGenTypeRoutingService aiCodeGenTypeRoutingService;
+    @Resource
+    private AiCodeGenTypeRoutingServiceFactory aiCodeGenTypeRoutingServiceFactory;
 
     /**
      * 创建应用
@@ -90,8 +91,9 @@ public class AppServiceImpl extends ServiceImpl<AppMapper, App> implements AppSe
         app.setUserId(loginUser.getId());
         // 应用名称暂时为 initPrompt 前 12 位
         app.setAppName(initPrompt.substring(0, Math.min(initPrompt.length(), 12)));
-        // 使用 AI 智能选择代码生成类型
-        CodeGenTypeEnum selectedCodeGenType = aiCodeGenTypeRoutingService.routeCodeGenType(initPrompt);
+        // 使用 AI 智能选择代码生成类型（多例模式）
+        AiCodeGenTypeRoutingService routingService = aiCodeGenTypeRoutingServiceFactory.createAiCodeGenTypeRoutingService();
+        CodeGenTypeEnum selectedCodeGenType = routingService.routeCodeGenType(initPrompt);
         app.setCodeGenType(selectedCodeGenType.getValue());
         // 插入数据库
         boolean result = this.save(app);
