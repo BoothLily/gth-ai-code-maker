@@ -1,13 +1,11 @@
 package com.gth.gthaicodemaker.core.handler;
 
-import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.json.JSONObject;
 import cn.hutool.json.JSONUtil;
 import com.gth.gthaicodemaker.ai.model.message.*;
 import com.gth.gthaicodemaker.ai.tools.BaseTool;
 import com.gth.gthaicodemaker.ai.tools.ToolManager;
-import com.gth.gthaicodemaker.constant.AppConstant;
 import com.gth.gthaicodemaker.core.builder.VueProjectBuilder;
 import com.gth.gthaicodemaker.model.entity.User;
 import com.gth.gthaicodemaker.model.enums.ChatHistoryMessageTypeEnum;
@@ -27,9 +25,6 @@ import java.util.Set;
 @Slf4j
 @Component
 public class JsonMessageStreamHandler {
-
-    @Resource
-    private VueProjectBuilder vueProjectBuilder;
 
     @Resource
     private ToolManager toolManager;
@@ -61,9 +56,6 @@ public class JsonMessageStreamHandler {
                     // 流式响应完成后，添加 AI 消息到对话历史
                     String aiResponse = chatHistoryStringBuilder.toString();
                     chatHistoryService.addChatMessage(appId, aiResponse, ChatHistoryMessageTypeEnum.AI.getValue(), loginUser.getId());
-                    // 异步构造 Vue 项目
-                    String projectPath = AppConstant.CODE_OUTPUT_ROOT_DIR + "/vue_project_" + appId;
-                    vueProjectBuilder.buildProjectAsync(projectPath);
                 })
                 .doOnError(error -> {
                     // 如果AI回复失败，也要记录错误消息
