@@ -2,6 +2,7 @@ package com.gth.gthaicodemaker.common;
 
 import com.gth.gthaicodemaker.exception.ErrorCode;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
 
