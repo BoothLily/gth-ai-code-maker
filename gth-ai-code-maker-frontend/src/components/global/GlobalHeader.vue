@@ -123,28 +123,224 @@ const doLogout = async () => {
 
 <style scoped>
 .header {
-  background: #fff;
-  padding: 0 24px;
+  --gh-sky: #7dd3fc;
+  --gh-mint: #6ee7b7;
+  --gh-teal: #2a8f9c;
+  --gh-teal-soft: #4a9fad;
+  --gh-text: #2a7a87;
+  --gh-text-muted: #5a9aa6;
+  --gh-border: rgba(125, 211, 252, 0.4);
+
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 64px !important;
+  line-height: 64px;
+  padding: 0 28px !important;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(240, 249, 255, 0.88) 100%
+  ) !important;
+  backdrop-filter: blur(16px) saturate(1.2);
+  border-bottom: 1px solid rgba(186, 230, 253, 0.65);
+  box-shadow: 0 4px 24px rgba(56, 189, 248, 0.08);
+  font-family:
+    'Segoe UI',
+    'PingFang SC',
+    'Microsoft YaHei',
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+.header :deep(.ant-row) {
+  height: 64px;
+  align-items: center;
 }
 
 .header-left {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  transition: opacity 0.2s ease;
+}
+
+.header-left:hover {
+  opacity: 0.92;
 }
 
 .logo {
-  height: 48px;
-  width: 48px;
+  height: 42px;
+  width: 42px;
+  border-radius: 12px;
+  padding: 4px;
+  background: linear-gradient(145deg, rgba(224, 242, 254, 0.9), rgba(209, 250, 229, 0.85));
+  box-shadow: 0 2px 10px rgba(56, 189, 248, 0.12);
+  object-fit: contain;
 }
 
 .site-title {
   margin: 0;
-  font-size: 18px;
-  color: #1890ff;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  background: linear-gradient(120deg, #0d9488 0%, #0891b2 45%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-.ant-menu-horizontal {
+/* 水平导航菜单 */
+.header :deep(.ant-menu-horizontal) {
   border-bottom: none !important;
+  background: transparent !important;
+  line-height: 62px;
+  justify-content: center;
+}
+
+.header :deep(.ant-menu-horizontal > .ant-menu-item),
+.header :deep(.ant-menu-horizontal > .ant-menu-submenu) {
+  top: 0;
+  padding-inline: 20px;
+  color: var(--gh-teal-soft) !important;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.header :deep(.ant-menu-horizontal > .ant-menu-item::after),
+.header :deep(.ant-menu-horizontal > .ant-menu-submenu::after) {
+  border-bottom: 3px solid transparent !important;
+  border-radius: 3px 3px 0 0;
+  inset-inline: 16px !important;
+  transition: border-color 0.25s ease;
+}
+
+.header :deep(.ant-menu-horizontal > .ant-menu-item:hover),
+.header :deep(.ant-menu-horizontal > .ant-menu-submenu:hover) {
+  color: var(--gh-teal) !important;
+  background: rgba(224, 242, 254, 0.45) !important;
+  border-radius: 10px 10px 0 0;
+}
+
+.header :deep(.ant-menu-horizontal > .ant-menu-item:hover::after),
+.header :deep(.ant-menu-horizontal > .ant-menu-item-selected::after) {
+  border-bottom-color: transparent !important;
+}
+
+.header :deep(.ant-menu-horizontal > .ant-menu-item-selected) {
+  color: var(--gh-teal) !important;
+  font-weight: 600;
+  background: rgba(224, 242, 254, 0.55) !important;
+  border-radius: 10px 10px 0 0;
+}
+
+.header :deep(.ant-menu-item .anticon),
+.header :deep(.ant-menu-submenu-title .anticon) {
+  color: #38bdf8 !important;
+}
+
+.header :deep(.ant-menu-item-selected .anticon) {
+  color: #0d9488 !important;
+}
+
+/* 用户区域 */
+.user-login-status {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+}
+
+.user-login-status :deep(.ant-space) {
+  cursor: pointer;
+  padding: 6px 14px 6px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--gh-border);
+  color: var(--gh-text);
+  font-weight: 500;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.user-login-status :deep(.ant-space:hover) {
+  background: #fff;
+  border-color: rgba(110, 231, 183, 0.55);
+  box-shadow: 0 4px 16px rgba(45, 212, 191, 0.15);
+}
+
+.user-login-status :deep(.ant-avatar) {
+  border: 2px solid rgba(125, 211, 252, 0.55);
+  box-shadow: 0 2px 8px rgba(56, 189, 248, 0.12);
+}
+
+.user-login-status :deep(.ant-btn-primary) {
+  height: 38px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 999px !important;
+  font-weight: 500;
+  background: linear-gradient(145deg, #38bdf8, #2dd4bf) !important;
+  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.28);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.user-login-status :deep(.ant-btn-primary:hover) {
+  background: linear-gradient(145deg, #0ea5e9, #14b8a6) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(45, 212, 191, 0.35);
+}
+
+/* 下拉菜单（挂载在 header 内 overlay） */
+.header :deep(.ant-dropdown-menu) {
+  border-radius: 14px;
+  padding: 6px;
+  border: 1px solid rgba(186, 230, 253, 0.65);
+  box-shadow: 0 8px 28px rgba(56, 189, 248, 0.12);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+}
+
+.header :deep(.ant-dropdown-menu-item) {
+  border-radius: 10px;
+  color: var(--gh-teal-soft);
+  font-weight: 500;
+}
+
+.header :deep(.ant-dropdown-menu-item:hover) {
+  background: rgba(224, 242, 254, 0.65) !important;
+  color: var(--gh-teal) !important;
+}
+
+.header :deep(.ant-dropdown-menu-item .anticon) {
+  color: #f87171;
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 0 14px !important;
+  }
+
+  .site-title {
+    font-size: 15px;
+  }
+
+  .logo {
+    height: 36px;
+    width: 36px;
+  }
+
+  .header :deep(.ant-menu-horizontal > .ant-menu-item) {
+    padding-inline: 12px;
+    font-size: 14px;
+  }
 }
 </style>
