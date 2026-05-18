@@ -130,7 +130,7 @@ public class AppController {
      */
     @GetMapping(value = "/chat/gen/code", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     @Operation(summary = "应用聊天生成代码（流式 SSE）")
-    @RateLimit(limitType = RateLimitType.USER, rate = 1, rateInterval = 60, message = "AI 对话请求过于频繁，请稍后再试") // 1分钟(60秒)内只能请求1次
+    @RateLimit(limitType = RateLimitType.USER, rate = 10, rateInterval = (60 * 60), message = "AI 对话请求过于频繁，请稍后再试") // 1小时（60x60秒）内只能请求10次
     public Flux<ServerSentEvent<String>> chatToGenCode(@RequestParam Long appId,
                                                        @RequestParam String message,
                                                        HttpServletRequest request) {

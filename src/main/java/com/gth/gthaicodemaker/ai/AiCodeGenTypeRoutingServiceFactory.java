@@ -1,5 +1,6 @@
 package com.gth.gthaicodemaker.ai;
 
+import com.gth.gthaicodemaker.ai.guardrail.PromptSafetyInputGuardrail;
 import com.gth.gthaicodemaker.utils.SpringContextUtil;
 import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.service.AiServices;
@@ -24,6 +25,7 @@ public class AiCodeGenTypeRoutingServiceFactory {
         ChatModel chatModel = SpringContextUtil.getBean("routingChatModelPrototype", ChatModel.class);
         return AiServices.builder(AiCodeGenTypeRoutingService.class)
                 .chatModel(chatModel)
+                .inputGuardrails(new PromptSafetyInputGuardrail())  // 添加输入护轨
                 .build();
     }
 
