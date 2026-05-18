@@ -17,6 +17,8 @@ import com.gth.gthaicodemaker.model.dto.app.*;
 import com.gth.gthaicodemaker.model.entity.User;
 import com.gth.gthaicodemaker.model.enums.CodeGenTypeEnum;
 import com.gth.gthaicodemaker.model.vo.app.AppVO;
+import com.gth.gthaicodemaker.ratelimiter.annotation.RateLimit;
+import com.gth.gthaicodemaker.ratelimiter.enums.RateLimitType;
 import com.gth.gthaicodemaker.service.ProjectDownloadService;
 import com.gth.gthaicodemaker.service.UserService;
 import com.mybatisflex.core.paginate.Page;
@@ -128,6 +130,7 @@ public class AppController {
      */
     @GetMapping(value = "/chat/gen/code", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     @Operation(summary = "应用聊天生成代码（流式 SSE）")
+    @RateLimit(limitType = RateLimitType.USER, rate = 1, rateInterval = 60, message = "AI 对话请求过于频繁，请稍后再试") // 1分钟(60秒)内只能请求1次
     public Flux<ServerSentEvent<String>> chatToGenCode(@RequestParam Long appId,
                                                        @RequestParam String message,
                                                        HttpServletRequest request) {
