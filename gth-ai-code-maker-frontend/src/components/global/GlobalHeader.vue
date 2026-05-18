@@ -18,14 +18,18 @@
       <a-col>
         <div class="user-login-status">
           <div v-if="loginUserStore.loginUser.id">
-            <a-dropdown>
+            <a-dropdown overlay-class-name="global-header-dropdown">
               <a-space>
                 <a-avatar :src="loginUserStore.loginUser.userAvatar" />
                 {{ loginUserStore.loginUser.userName ?? '无名' }}
               </a-space>
               <template #overlay>
                 <a-menu>
-                  <a-menu-item @click="doLogout">
+                  <a-menu-item key="profile" @click="goToProfileEdit">
+                    <UserOutlined />
+                    修改个人信息
+                  </a-menu-item>
+                  <a-menu-item key="logout" @click="doLogout">
                     <LogoutOutlined />
                     退出登录
                   </a-menu-item>
@@ -48,7 +52,7 @@ import { useRouter } from 'vue-router'
 import { type MenuProps, message } from 'ant-design-vue'
 import { useLoginUserStore } from '@/stores/loginUser.ts'
 import { userLogout } from '@/api/userController.ts'
-import { LogoutOutlined, HomeOutlined } from '@ant-design/icons-vue'
+import { LogoutOutlined, HomeOutlined, UserOutlined } from '@ant-design/icons-vue'
 
 const loginUserStore = useLoginUserStore()
 const router = useRouter()
@@ -104,6 +108,11 @@ const handleMenuClick: MenuProps['onClick'] = (e) => {
   if (key.startsWith('/')) {
     router.push(key)
   }
+}
+
+// 修改个人信息
+const goToProfileEdit = () => {
+  router.push('/user/profile')
 }
 
 // 退出登录
@@ -327,30 +336,6 @@ const doLogout = async () => {
   box-shadow: 0 6px 20px rgba(45, 212, 191, 0.35);
 }
 
-/* 下拉菜单（挂载在 header 内 overlay） */
-.header :deep(.ant-dropdown-menu) {
-  border-radius: 14px;
-  padding: 6px;
-  border: 1px solid rgba(186, 230, 253, 0.65);
-  box-shadow: 0 8px 28px rgba(56, 189, 248, 0.12);
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(12px);
-}
-
-.header :deep(.ant-dropdown-menu-item) {
-  border-radius: 10px;
-  color: var(--gh-teal-soft);
-  font-weight: 500;
-}
-
-.header :deep(.ant-dropdown-menu-item:hover) {
-  background: rgba(224, 242, 254, 0.65) !important;
-  color: var(--gh-teal) !important;
-}
-
-.header :deep(.ant-dropdown-menu-item .anticon) {
-  color: #f87171;
-}
 
 @media (max-width: 768px) {
   .header {
@@ -370,5 +355,46 @@ const doLogout = async () => {
     padding-inline: 12px;
     font-size: 14px;
   }
+}
+</style>
+
+<style>
+/* 下拉菜单挂载到 body，使用 overlay-class-name */
+.global-header-dropdown .ant-dropdown-menu {
+  border-radius: 14px;
+  padding: 6px;
+  min-width: 160px;
+  border: 1px solid rgba(186, 230, 253, 0.65);
+  box-shadow: 0 8px 28px rgba(56, 189, 248, 0.12);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+}
+
+.global-header-dropdown .ant-dropdown-menu-item {
+  border-radius: 10px;
+  color: #4a9fad;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.global-header-dropdown .ant-dropdown-menu-item:hover {
+  background: rgba(224, 242, 254, 0.65) !important;
+  color: #2a8f9c !important;
+}
+
+.global-header-dropdown .ant-dropdown-menu-item .anticon {
+  font-size: 14px;
+}
+
+.global-header-dropdown .ant-dropdown-menu-item[data-menu-id$='profile'] .anticon,
+.global-header-dropdown .ant-dropdown-menu-item:first-child .anticon {
+  color: #38bdf8;
+}
+
+.global-header-dropdown .ant-dropdown-menu-item[data-menu-id$='logout'] .anticon,
+.global-header-dropdown .ant-dropdown-menu-item:last-child .anticon {
+  color: #f87171;
 }
 </style>
