@@ -545,9 +545,13 @@ onMounted(() => {
 }
 
 .quick-actions :deep(.ant-btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 999px;
   padding: 10px 22px;
   height: auto;
+  line-height: 1.4;
   font-size: 14px;
   font-weight: 500;
   color: var(--hp-teal-soft) !important;

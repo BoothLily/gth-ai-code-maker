@@ -135,7 +135,7 @@ const doLogout = async () => {
   top: 0;
   z-index: 100;
   height: 64px !important;
-  line-height: 64px;
+  line-height: normal;
   padding: 0 28px !important;
   background: linear-gradient(
     180deg,
@@ -157,6 +157,12 @@ const doLogout = async () => {
 .header :deep(.ant-row) {
   height: 64px;
   align-items: center;
+}
+
+.header :deep(.ant-col) {
+  display: flex;
+  align-items: center;
+  line-height: normal;
 }
 
 .header-left {
@@ -182,6 +188,7 @@ const doLogout = async () => {
 
 .site-title {
   margin: 0;
+  line-height: 1.35;
   font-size: 17px;
   font-weight: 600;
   letter-spacing: 0.03em;
@@ -252,10 +259,19 @@ const doLogout = async () => {
 .user-login-status {
   display: flex;
   align-items: center;
-  min-height: 40px;
+  line-height: normal;
+}
+
+.user-login-status > div {
+  display: flex;
+  align-items: center;
+  line-height: normal;
 }
 
 .user-login-status :deep(.ant-space) {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.5;
   cursor: pointer;
   padding: 6px 14px 6px 8px;
   border-radius: 999px;
@@ -281,16 +297,28 @@ const doLogout = async () => {
 }
 
 .user-login-status :deep(.ant-btn-primary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   height: 38px;
   padding: 0 22px;
   border: none;
   border-radius: 999px !important;
+  line-height: 1;
   font-weight: 500;
+  vertical-align: middle;
   background: linear-gradient(145deg, #38bdf8, #2dd4bf) !important;
   box-shadow: 0 4px 16px rgba(56, 189, 248, 0.28);
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease;
+}
+
+.user-login-status :deep(.ant-btn-primary > span) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
 }
 
 .user-login-status :deep(.ant-btn-primary:hover) {
