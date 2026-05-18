@@ -3,6 +3,7 @@ package com.gth.gthaicodemaker.ai;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import com.gth.gthaicodemaker.ai.guardrail.PromptSafetyInputGuardrail;
+import com.gth.gthaicodemaker.ai.guardrail.RetryOutputGuardrail;
 import com.gth.gthaicodemaker.ai.tools.*;
 import com.gth.gthaicodemaker.exception.BusinessException;
 import com.gth.gthaicodemaker.exception.ErrorCode;
@@ -125,7 +126,9 @@ public class AiCodeGeneratorServiceFactory {
                         .hallucinatedToolNameStrategy(toolExecutionRequest -> ToolExecutionResultMessage.from(
                                 toolExecutionRequest, "Error: there is no tool called " + toolExecutionRequest.name()
                         ))
+                        .maxSequentialToolsInvocations(15)  // 最多连续调用 15 次工具
                         .inputGuardrails(new PromptSafetyInputGuardrail())  // 添加输入护轨
+//                        .outputGuardrails(new RetryOutputGuardrail())
                         .build();
             }
             case HTML, MULTI_FILE -> {
@@ -136,6 +139,7 @@ public class AiCodeGeneratorServiceFactory {
                         .streamingChatModel(openAiStreamingChatModel)
                         .chatMemory(chatMemory)
                         .inputGuardrails(new PromptSafetyInputGuardrail())  // 添加输入护轨
+//                        .outputGuardrails(new RetryOutputGuardrail())
                         .build();
             }
             default -> throw new BusinessException(ErrorCode.SYSTEM_ERROR,
