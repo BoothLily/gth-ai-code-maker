@@ -277,167 +277,170 @@ onMounted(() => {
 
 <style scoped>
 #homePage {
+  --hp-sky: #7dd3fc;
+  --hp-mint: #6ee7b7;
+  --hp-teal: #2a8f9c;
+  --hp-teal-soft: #4a9fad;
+  --hp-coral: #fda4af;
+  --hp-text: #2a7a87;
+  --hp-text-muted: #5a9aa6;
+  --hp-surface: rgba(255, 255, 255, 0.88);
+  --hp-border: rgba(125, 211, 252, 0.45);
+
   width: 100%;
   margin: 0;
   padding: 0;
   min-height: 100vh;
+  font-family:
+    'Segoe UI',
+    'PingFang SC',
+    'Microsoft YaHei',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  color: var(--hp-text);
   background:
-    linear-gradient(180deg, #f8fafc 0%, #f1f5f9 8%, #e2e8f0 20%, #cbd5e1 100%),
-    radial-gradient(circle at 20% 80%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.12) 0%, transparent 50%),
-    radial-gradient(circle at 40% 40%, rgba(16, 185, 129, 0.08) 0%, transparent 50%);
+    linear-gradient(165deg, #fafdff 0%, #f0f9ff 35%, #ecfdf5 70%, #f0fdfa 100%),
+    radial-gradient(ellipse 90% 60% at 10% 0%, rgba(125, 211, 252, 0.35) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 50% at 95% 15%, rgba(110, 231, 183, 0.28) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(253, 164, 175, 0.15) 0%, transparent 45%);
   position: relative;
   overflow: hidden;
 }
 
-/* 科技感网格背景 */
+/* 轻柔点阵纹理 */
 #homePage::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-image:
-    linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px),
-    linear-gradient(rgba(139, 92, 246, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(139, 92, 246, 0.04) 1px, transparent 1px);
-  background-size:
-    100px 100px,
-    100px 100px,
-    20px 20px,
-    20px 20px;
+  inset: 0;
+  background-image: radial-gradient(rgba(42, 143, 156, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
   pointer-events: none;
-  animation: gridFloat 20s ease-in-out infinite;
+  opacity: 0.55;
+  animation: dotDrift 24s ease-in-out infinite;
 }
 
-/* 动态光效 */
+/* 鼠标跟随柔光 */
 #homePage::after {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background:
-    radial-gradient(
-      600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-      rgba(59, 130, 246, 0.08) 0%,
-      rgba(139, 92, 246, 0.06) 40%,
-      transparent 80%
-    ),
-    linear-gradient(45deg, transparent 30%, rgba(59, 130, 246, 0.04) 50%, transparent 70%),
-    linear-gradient(-45deg, transparent 30%, rgba(139, 92, 246, 0.04) 50%, transparent 70%);
+  inset: 0;
+  background: radial-gradient(
+    520px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(125, 211, 252, 0.22) 0%,
+    rgba(110, 231, 183, 0.1) 45%,
+    transparent 75%
+  );
   pointer-events: none;
-  animation: lightPulse 8s ease-in-out infinite alternate;
+  animation: softGlow 10s ease-in-out infinite alternate;
 }
 
-@keyframes gridFloat {
+@keyframes dotDrift {
   0%,
   100% {
     transform: translate(0, 0);
   }
   50% {
-    transform: translate(5px, 5px);
+    transform: translate(3px, -3px);
   }
 }
 
-@keyframes lightPulse {
+@keyframes softGlow {
   0% {
-    opacity: 0.3;
+    opacity: 0.45;
   }
   100% {
-    opacity: 0.7;
+    opacity: 0.85;
   }
 }
 
 .container {
-  max-width: 1200px;
+  max-width: 1160px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 24px 28px 64px;
   position: relative;
   z-index: 2;
   width: 100%;
   box-sizing: border-box;
 }
 
-/* 移除居中光束效果 */
-
 /* 英雄区域 */
 .hero-section {
   text-align: center;
-  padding: 80px 0 60px;
-  margin-bottom: 28px;
-  color: #1e293b;
+  padding: 72px 24px 48px;
+  margin-bottom: 8px;
   position: relative;
-  overflow: hidden;
 }
 
 .hero-section::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background:
-    radial-gradient(ellipse 800px 400px at center, rgba(59, 130, 246, 0.12) 0%, transparent 70%),
-    linear-gradient(45deg, transparent 30%, rgba(139, 92, 246, 0.05) 50%, transparent 70%),
-    linear-gradient(-45deg, transparent 30%, rgba(16, 185, 129, 0.04) 50%, transparent 70%);
-  animation: heroGlow 10s ease-in-out infinite alternate;
+  top: 50%;
+  left: 50%;
+  width: min(720px, 92vw);
+  height: 280px;
+  transform: translate(-50%, -55%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(224, 247, 250, 0.6) 45%,
+    transparent 72%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+  animation: heroBreath 8s ease-in-out infinite alternate;
 }
 
-@keyframes heroGlow {
+@keyframes heroBreath {
   0% {
-    opacity: 0.6;
-    transform: scale(1);
+    opacity: 0.7;
+    transform: translate(-50%, -55%) scale(0.98);
   }
   100% {
     opacity: 1;
-    transform: scale(1.02);
-  }
-}
-
-@keyframes rotate {
-  0% {
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-  100% {
-    transform: translate(-50%, -50%) rotate(360deg);
+    transform: translate(-50%, -55%) scale(1.02);
   }
 }
 
 .hero-title {
-  font-size: 56px;
+  font-size: clamp(2rem, 5vw, 3.25rem);
   font-weight: 700;
-  margin: 0 0 20px;
-  line-height: 1.2;
-  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #10b981 100%);
+  margin: 0 0 16px;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(
+    120deg,
+    #0d9488 0%,
+    #0891b2 35%,
+    #38bdf8 65%,
+    #2dd4bf 100%
+  );
+  background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  letter-spacing: -1px;
-  position: relative;
-  z-index: 2;
-  animation: titleShimmer 3s ease-in-out infinite;
+  animation: titleFlow 6s ease-in-out infinite;
+  filter: drop-shadow(0 2px 12px rgba(56, 189, 248, 0.2));
 }
 
-@keyframes titleShimmer {
+@keyframes titleFlow {
   0%,
   100% {
-    background-position: 0% 50%;
+    background-position: 0% center;
   }
   50% {
-    background-position: 100% 50%;
+    background-position: 100% center;
   }
 }
 
 .hero-description {
-  font-size: 20px;
+  font-size: clamp(1rem, 2.2vw, 1.25rem);
   margin: 0;
-  opacity: 0.8;
-  color: #64748b;
+  font-weight: 500;
+  color: var(--hp-text-muted);
+  letter-spacing: 0.06em;
   position: relative;
   z-index: 2;
 }
@@ -445,123 +448,256 @@ onMounted(() => {
 /* 输入区域 */
 .input-section {
   position: relative;
-  margin: 0 auto 24px;
-  max-width: 800px;
+  margin: 0 auto 28px;
+  max-width: 760px;
+  padding: 6px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(125, 211, 252, 0.35), rgba(110, 231, 183, 0.3));
+  box-shadow:
+    0 4px 24px rgba(56, 189, 248, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.8) inset;
 }
 
-.prompt-input {
-  border-radius: 16px;
-  border: none;
+.input-section :deep(.ant-input),
+.input-section :deep(textarea.ant-input) {
+  border-radius: 18px !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
   font-size: 16px;
-  padding: 20px 60px 20px 20px;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(20px);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  line-height: 1.65;
+  padding: 22px 68px 22px 22px !important;
+  min-height: 120px;
+  color: var(--hp-text) !important;
+  background: var(--hp-surface) !important;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 8px 32px rgba(56, 189, 248, 0.1);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
 }
 
-.prompt-input:focus {
-  background: rgba(255, 255, 255, 1);
-  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
-  transform: translateY(-2px);
+.input-section :deep(.ant-input::placeholder),
+.input-section :deep(textarea.ant-input::placeholder) {
+  color: #7eb8c4 !important;
+}
+
+.input-section :deep(.ant-input:hover),
+.input-section :deep(textarea.ant-input:hover) {
+  border-color: var(--hp-border) !important;
+}
+
+.input-section :deep(.ant-input:focus),
+.input-section :deep(textarea.ant-input:focus) {
+  border-color: var(--hp-sky) !important;
+  box-shadow:
+    0 0 0 3px rgba(125, 211, 252, 0.35),
+    0 12px 36px rgba(56, 189, 248, 0.15) !important;
+  transform: translateY(-1px);
 }
 
 .input-actions {
   position: absolute;
-  bottom: 12px;
-  right: 12px;
+  bottom: 18px;
+  right: 18px;
   display: flex;
   gap: 8px;
   align-items: center;
+  z-index: 3;
+}
+
+.input-actions :deep(.ant-btn-primary) {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  padding: 0;
+  border: none;
+  border-radius: 14px !important;
+  background: linear-gradient(145deg, #38bdf8, #2dd4bf) !important;
+  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.input-actions :deep(.ant-btn-primary:hover) {
+  background: linear-gradient(145deg, #0ea5e9, #14b8a6) !important;
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 10px 28px rgba(45, 212, 191, 0.4);
+}
+
+.input-actions :deep(.ant-btn-primary span) {
+  color: #fff;
+  font-weight: 600;
 }
 
 /* 快捷按钮 */
 .quick-actions {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   justify-content: center;
-  margin-bottom: 60px;
+  margin-bottom: 56px;
   flex-wrap: wrap;
+  padding: 0 8px;
 }
 
-.quick-actions .ant-btn {
-  border-radius: 25px;
-  padding: 8px 20px;
+.quick-actions :deep(.ant-btn) {
+  border-radius: 999px;
+  padding: 10px 22px;
   height: auto;
-  background: rgba(255, 255, 255, 0.8);
-  border: 1px solid rgba(59, 130, 246, 0.2);
-  color: #475569;
-  backdrop-filter: blur(15px);
-  transition: all 0.3s;
-  position: relative;
-  overflow: hidden;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--hp-teal-soft) !important;
+  background: var(--hp-surface) !important;
+  border: 1px solid var(--hp-border) !important;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 2px 12px rgba(56, 189, 248, 0.08);
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
 }
 
-.quick-actions .ant-btn::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.1), transparent);
-  transition: left 0.5s;
-}
-
-.quick-actions .ant-btn:hover::before {
-  left: 100%;
-}
-
-.quick-actions .ant-btn:hover {
-  background: rgba(255, 255, 255, 0.9);
-  border-color: rgba(59, 130, 246, 0.4);
-  color: #3b82f6;
+.quick-actions :deep(.ant-btn:hover) {
+  color: #0d9488 !important;
+  background: #fff !important;
+  border-color: rgba(45, 212, 191, 0.55) !important;
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.2);
+  box-shadow: 0 8px 24px rgba(45, 212, 191, 0.2);
 }
 
-/* 区域标题 */
+/* 内容区块 */
 .section {
-  margin-bottom: 60px;
+  margin-bottom: 56px;
+  padding: 32px 28px 36px;
+  border-radius: 24px;
+  background: var(--hp-surface);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 4px 32px rgba(56, 189, 248, 0.08),
+    0 1px 0 rgba(255, 255, 255, 1) inset;
+  backdrop-filter: blur(12px);
 }
 
 .section-title {
-  font-size: 32px;
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
   font-weight: 600;
-  margin-bottom: 32px;
-  color: #1e293b;
+  margin: 0 0 28px;
+  padding-left: 16px;
+  color: var(--hp-text);
+  position: relative;
+  letter-spacing: 0.04em;
 }
 
-/* 我的作品网格 */
-.app-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 24px;
-  margin-bottom: 32px;
+.section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 5px;
+  height: 1.1em;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--hp-sky), var(--hp-mint));
 }
 
-/* 精选案例网格 */
+/* 卡片网格（本页内 AppCard 视觉统一） */
+.app-grid,
 .featured-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 24px;
-  margin-bottom: 32px;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 22px;
+  margin-bottom: 8px;
+}
+
+#homePage :deep(.app-card) {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 18px;
+  border: 1px solid rgba(186, 230, 253, 0.65);
+  box-shadow: 0 6px 24px rgba(56, 189, 248, 0.1);
+  backdrop-filter: blur(8px);
+}
+
+#homePage :deep(.app-card:hover) {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 36px rgba(45, 212, 191, 0.18);
+  border-color: rgba(110, 231, 183, 0.5);
+}
+
+#homePage :deep(.app-card--featured) {
+  border-color: rgba(253, 164, 175, 0.55);
+  box-shadow: 0 6px 28px rgba(253, 164, 175, 0.15);
+}
+
+#homePage :deep(.app-preview) {
+  background: linear-gradient(145deg, #e0f2fe, #d1fae5);
+}
+
+#homePage :deep(.app-title) {
+  color: var(--hp-text);
+}
+
+#homePage :deep(.app-author) {
+  color: var(--hp-text-muted);
 }
 
 /* 分页 */
 .pagination-wrapper {
   display: flex;
   justify-content: center;
-  margin-top: 32px;
+  margin-top: 28px;
+  padding-top: 8px;
 }
 
-/* 响应式设计 */
+.pagination-wrapper :deep(.ant-pagination-item) {
+  border-radius: 10px;
+  border-color: var(--hp-border);
+  background: #fff;
+}
+
+.pagination-wrapper :deep(.ant-pagination-item a) {
+  color: var(--hp-teal-soft);
+}
+
+.pagination-wrapper :deep(.ant-pagination-item-active) {
+  border-color: transparent;
+  background: linear-gradient(135deg, #7dd3fc, #6ee7b7);
+}
+
+.pagination-wrapper :deep(.ant-pagination-item-active a) {
+  color: #fff;
+}
+
+.pagination-wrapper :deep(.ant-pagination-prev .ant-pagination-item-link),
+.pagination-wrapper :deep(.ant-pagination-next .ant-pagination-item-link) {
+  border-radius: 10px;
+  border-color: var(--hp-border);
+  color: var(--hp-teal-soft);
+  background: #fff;
+}
+
+.pagination-wrapper :deep(.ant-pagination-total-text) {
+  color: var(--hp-text-muted);
+}
+
+/* 响应式 */
 @media (max-width: 768px) {
-  .hero-title {
-    font-size: 32px;
+  .container {
+    padding: 16px 16px 48px;
   }
 
-  .hero-description {
-    font-size: 16px;
+  .hero-section {
+    padding: 48px 12px 32px;
+  }
+
+  .section {
+    padding: 24px 18px 28px;
+    border-radius: 20px;
   }
 
   .app-grid,
@@ -570,7 +706,12 @@ onMounted(() => {
   }
 
   .quick-actions {
-    justify-content: center;
+    gap: 8px;
+  }
+
+  .quick-actions :deep(.ant-btn) {
+    padding: 8px 16px;
+    font-size: 13px;
   }
 }
 </style>
