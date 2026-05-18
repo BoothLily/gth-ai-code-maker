@@ -1,5 +1,11 @@
 <template>
-  <a-modal v-model:open="visible" title="应用详情" :footer="null" width="500px">
+  <a-modal
+    v-model:open="visible"
+    title="应用详情"
+    :footer="null"
+    width="500px"
+    wrap-class-name="app-detail-modal"
+  >
     <div class="app-detail-content">
       <!-- 应用基础信息 -->
       <div class="app-basic-info">
@@ -85,28 +91,161 @@ const handleDelete = () => {
 
 <style scoped>
 .app-detail-content {
-  padding: 8px 0;
+  --adm-sky: #7dd3fc;
+  --adm-mint: #6ee7b7;
+  --adm-teal: #2a8f9c;
+  --adm-teal-soft: #4a9fad;
+  --adm-text: #2a7a87;
+  --adm-text-muted: #5a9aa6;
+  --adm-border: rgba(125, 211, 252, 0.45);
+
+  padding: 4px 0 0;
+  font-family:
+    'Segoe UI',
+    'PingFang SC',
+    'Microsoft YaHei',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  color: var(--adm-text);
 }
 
 .app-basic-info {
-  margin-bottom: 24px;
+  margin-bottom: 20px;
+  padding: 18px 16px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(240, 249, 255, 0.9), rgba(236, 253, 245, 0.85));
+  border: 1px solid rgba(186, 230, 253, 0.55);
 }
 
 .info-item {
   display: flex;
   align-items: center;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--adm-text);
+}
+
+.info-item:last-child {
+  margin-bottom: 0;
 }
 
 .info-label {
   width: 80px;
-  color: #666;
+  color: var(--adm-text-muted);
   font-size: 14px;
+  font-weight: 500;
   flex-shrink: 0;
 }
 
+.info-item :deep(.ant-tag) {
+  margin: 0;
+  border-radius: 999px;
+  border: 1px solid var(--adm-border);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--adm-teal);
+  font-weight: 500;
+}
+
+.info-item :deep(.user-info) {
+  flex: 1;
+  min-width: 0;
+}
+
+.info-item :deep(.user-name) {
+  color: var(--adm-text);
+  font-weight: 500;
+}
+
+.info-item :deep(.ant-avatar) {
+  border: 2px solid rgba(125, 211, 252, 0.45);
+}
+
 .app-actions {
-  padding-top: 16px;
-  border-top: 1px solid #f0f0f0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(186, 230, 253, 0.5);
+}
+
+.app-actions :deep(.ant-space) {
+  width: 100%;
+  justify-content: flex-end;
+}
+
+.app-actions :deep(.ant-btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  height: 38px;
+  border-radius: 999px;
+  font-weight: 500;
+  padding-inline: 20px;
+}
+
+.app-actions :deep(.ant-btn-primary) {
+  border: none;
+  background: linear-gradient(145deg, #38bdf8, #2dd4bf) !important;
+  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.28);
+}
+
+.app-actions :deep(.ant-btn-primary:hover) {
+  background: linear-gradient(145deg, #0ea5e9, #14b8a6) !important;
+}
+
+.app-actions :deep(.ant-btn-dangerous) {
+  color: #e11d48 !important;
+  background: rgba(255, 241, 242, 0.95) !important;
+  border: 1px solid rgba(253, 164, 175, 0.75) !important;
+  box-shadow: none;
+}
+
+.app-actions :deep(.ant-btn-dangerous:hover) {
+  color: #be123c !important;
+  background: #fff !important;
+  border-color: #fda4af !important;
+}
+</style>
+
+<style>
+/* 弹窗挂载到 body，需全局类名配合 wrap-class-name */
+.app-detail-modal .ant-modal-content {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 12px 48px rgba(56, 189, 248, 0.18);
+  background: linear-gradient(180deg, #ffffff 0%, #f8fcff 100%);
+}
+
+.app-detail-modal .ant-modal-header {
+  padding: 18px 24px 14px;
+  background: linear-gradient(180deg, rgba(240, 249, 255, 0.95), rgba(255, 255, 255, 0.9));
+  border-bottom: 1px solid rgba(186, 230, 253, 0.5);
+}
+
+.app-detail-modal .ant-modal-title {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  background: linear-gradient(120deg, #0d9488 0%, #0891b2 45%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.app-detail-modal .ant-modal-close {
+  top: 16px;
+  color: #4a9fad;
+}
+
+.app-detail-modal .ant-modal-close:hover {
+  color: #2a8f9c;
+  background: rgba(224, 242, 254, 0.65);
+  border-radius: 8px;
+}
+
+.app-detail-modal .ant-modal-body {
+  padding: 20px 24px 24px;
 }
 </style>
