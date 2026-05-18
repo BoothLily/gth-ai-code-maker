@@ -189,9 +189,162 @@ const deleteMessage = async (id: number | undefined) => {
 
 <style scoped>
 #chatManagePage {
-  padding: 24px;
-  background: white;
-  margin-top: 16px;
+  --am-sky: #7dd3fc;
+  --am-mint: #6ee7b7;
+  --am-teal: #2a8f9c;
+  --am-teal-soft: #4a9fad;
+  --am-text: #2a7a87;
+  --am-text-muted: #5a9aa6;
+  --am-surface: rgba(255, 255, 255, 0.94);
+  --am-border: rgba(125, 211, 252, 0.45);
+
+  position: relative;
+  min-height: calc(100vh - 64px - 72px);
+  margin: 0;
+  padding: 24px 28px 40px;
+  box-sizing: border-box;
+  font-family:
+    'Segoe UI',
+    'PingFang SC',
+    'Microsoft YaHei',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  color: var(--am-text);
+  background:
+    linear-gradient(165deg, #fafdff 0%, #f0f9ff 40%, #ecfdf5 75%, #f0fdfa 100%),
+    radial-gradient(ellipse 70% 50% at 100% 0%, rgba(125, 211, 252, 0.25) 0%, transparent 55%),
+    radial-gradient(ellipse 55% 40% at 0% 80%, rgba(110, 231, 183, 0.2) 0%, transparent 50%);
+}
+
+#chatManagePage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(42, 143, 156, 0.09) 1px, transparent 1px);
+  background-size: 26px 26px;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+#chatManagePage > * {
+  position: relative;
+  z-index: 1;
+}
+
+#chatManagePage :deep(.ant-form) {
+  padding: 20px 22px 8px;
+  border-radius: 18px;
+  background: var(--am-surface);
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  box-shadow: 0 4px 24px rgba(56, 189, 248, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+#chatManagePage :deep(.ant-form-item-label > label) {
+  color: var(--am-text);
+  font-weight: 500;
+}
+
+#chatManagePage :deep(.ant-input),
+#chatManagePage :deep(.ant-select-selector) {
+  border-radius: 10px !important;
+  border-color: rgba(186, 230, 253, 0.65) !important;
+  color: var(--am-text) !important;
+}
+
+#chatManagePage :deep(.ant-input:focus),
+#chatManagePage :deep(.ant-select-focused .ant-select-selector) {
+  border-color: var(--am-sky) !important;
+  box-shadow: 0 0 0 2px rgba(125, 211, 252, 0.25) !important;
+}
+
+#chatManagePage :deep(.ant-btn-primary) {
+  border: none !important;
+  border-radius: 999px !important;
+  background: linear-gradient(145deg, #38bdf8, #2dd4bf) !important;
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.25);
+}
+
+#chatManagePage :deep(.ant-btn-primary:hover) {
+  background: linear-gradient(145deg, #0ea5e9, #14b8a6) !important;
+}
+
+#chatManagePage :deep(.ant-divider) {
+  margin: 20px 0;
+  border-color: rgba(186, 230, 253, 0.45);
+}
+
+#chatManagePage :deep(.ant-table-wrapper) {
+  padding: 20px 22px 24px;
+  border-radius: 18px;
+  background: var(--am-surface);
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  box-shadow: 0 4px 28px rgba(56, 189, 248, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+#chatManagePage :deep(.ant-table-thead > tr > th) {
+  background: rgba(224, 242, 254, 0.55) !important;
+  color: var(--am-text) !important;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(186, 230, 253, 0.5) !important;
+}
+
+#chatManagePage :deep(.ant-table-tbody > tr > td) {
+  vertical-align: middle;
+  color: var(--am-text);
+  border-bottom: 1px solid rgba(224, 242, 254, 0.45) !important;
+}
+
+#chatManagePage :deep(.ant-table-tbody > tr:hover > td) {
+  background: rgba(240, 253, 250, 0.65) !important;
+}
+
+#chatManagePage :deep(.ant-pagination-item) {
+  border-radius: 8px;
+  border-color: var(--am-border);
+}
+
+#chatManagePage :deep(.ant-pagination-item-active) {
+  border-color: transparent;
+  background: linear-gradient(135deg, #7dd3fc, #6ee7b7);
+}
+
+#chatManagePage :deep(.ant-pagination-item-active a) {
+  color: #fff;
+}
+
+#chatManagePage :deep(.ant-pagination-total-text) {
+  color: var(--am-text-muted);
+}
+
+#chatManagePage :deep(.ant-btn-sm) {
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+#chatManagePage :deep(.ant-btn-sm.ant-btn-primary) {
+  border: none;
+  background: linear-gradient(145deg, #38bdf8, #2dd4bf) !important;
+}
+
+#chatManagePage :deep(.ant-btn-sm.ant-btn-dangerous) {
+  color: #e11d48 !important;
+  background: rgba(255, 241, 242, 0.95) !important;
+  border-color: rgba(253, 164, 175, 0.75) !important;
+}
+
+#chatManagePage :deep(.ant-tag-blue) {
+  color: #0891b2;
+  background: rgba(224, 242, 254, 0.85);
+  border-color: rgba(125, 211, 252, 0.55);
+}
+
+#chatManagePage :deep(.ant-tag-green) {
+  color: #0d9488;
+  background: rgba(209, 250, 229, 0.85);
+  border-color: rgba(110, 231, 183, 0.55);
 }
 
 .message-text {
@@ -199,9 +352,12 @@ const deleteMessage = async (id: number | undefined) => {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  color: var(--am-text);
 }
 
-:deep(.ant-table-tbody > tr > td) {
-  vertical-align: middle;
+@media (max-width: 768px) {
+  #chatManagePage {
+    padding: 16px 14px 32px;
+  }
 }
 </style>
