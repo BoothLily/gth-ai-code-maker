@@ -276,48 +276,288 @@ onMounted(() => {
 
 <style scoped>
 #appEditPage {
-  padding: 24px;
-  max-width: 1000px;
+  --ae-sky: #7dd3fc;
+  --ae-mint: #6ee7b7;
+  --ae-teal: #2a8f9c;
+  --ae-teal-soft: #4a9fad;
+  --ae-text: #2a7a87;
+  --ae-text-muted: #5a9aa6;
+  --ae-surface: rgba(255, 255, 255, 0.92);
+  --ae-border: rgba(125, 211, 252, 0.45);
+
+  min-height: calc(100vh - 64px);
+  padding: 20px 24px 40px;
+  max-width: 960px;
   margin: 0 auto;
+  box-sizing: border-box;
+  font-family:
+    'Segoe UI',
+    'PingFang SC',
+    'Microsoft YaHei',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  color: var(--ae-text);
+  background:
+    linear-gradient(165deg, #fafdff 0%, #f0f9ff 40%, #ecfdf5 75%, #f0fdfa 100%),
+    radial-gradient(ellipse 80% 50% at 0% 0%, rgba(125, 211, 252, 0.28) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 45% at 100% 10%, rgba(110, 231, 183, 0.22) 0%, transparent 50%);
+  position: relative;
+}
+
+#appEditPage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(42, 143, 156, 0.1) 1px, transparent 1px);
+  background-size: 26px 26px;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+#appEditPage > * {
+  position: relative;
+  z-index: 1;
 }
 
 .page-header {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
+  padding: 16px 22px;
+  border-radius: 18px;
+  background: var(--ae-surface);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 24px rgba(56, 189, 248, 0.1);
+  backdrop-filter: blur(12px);
 }
 
 .page-header h1 {
   margin: 0;
-  font-size: 24px;
+  line-height: 1.35;
+  font-size: 22px;
   font-weight: 600;
+  letter-spacing: 0.03em;
+  background: linear-gradient(120deg, #0d9488 0%, #0891b2 45%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .edit-container {
-  border-radius: 8px;
+  border-radius: 20px;
+}
+
+.edit-container :deep(.ant-card) {
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  background: var(--ae-surface);
+  box-shadow: 0 4px 28px rgba(56, 189, 248, 0.1);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+}
+
+.edit-container :deep(.ant-card-head) {
+  padding: 14px 22px;
+  min-height: auto;
+  background: linear-gradient(180deg, rgba(240, 249, 255, 0.95), rgba(255, 255, 255, 0.85));
+  border-bottom: 1px solid rgba(186, 230, 253, 0.5);
+}
+
+.edit-container :deep(.ant-card-head-title) {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ae-text);
+  letter-spacing: 0.03em;
+}
+
+.edit-container :deep(.ant-card-body) {
+  padding: 22px 24px 26px;
+}
+
+/* 表单 */
+.edit-container :deep(.ant-form-item-label > label) {
+  color: var(--ae-text);
+  font-weight: 500;
+}
+
+.edit-container :deep(.ant-form-item-extra) {
+  color: var(--ae-text-muted);
+  font-size: 12px;
+}
+
+.edit-container :deep(.ant-input),
+.edit-container :deep(.ant-input-number),
+.edit-container :deep(.ant-input-number-input),
+.edit-container :deep(textarea.ant-input) {
+  border-radius: 12px !important;
+  border-color: rgba(186, 230, 253, 0.65) !important;
+  color: var(--ae-text) !important;
+  background: rgba(255, 255, 255, 0.9) !important;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.edit-container :deep(.ant-input::placeholder),
+.edit-container :deep(textarea.ant-input::placeholder) {
+  color: #7eb8c4 !important;
+}
+
+.edit-container :deep(.ant-input:hover:not(:disabled)),
+.edit-container :deep(.ant-input-number:hover:not(.ant-input-number-disabled)),
+.edit-container :deep(textarea.ant-input:hover:not(:disabled)) {
+  border-color: var(--ae-border) !important;
+}
+
+.edit-container :deep(.ant-input:focus),
+.edit-container :deep(.ant-input-number-focused),
+.edit-container :deep(textarea.ant-input:focus) {
+  border-color: var(--ae-sky) !important;
+  box-shadow: 0 0 0 3px rgba(125, 211, 252, 0.28) !important;
+}
+
+.edit-container :deep(.ant-input[disabled]),
+.edit-container :deep(textarea.ant-input[disabled]) {
+  color: var(--ae-text-muted) !important;
+  background: rgba(224, 242, 254, 0.45) !important;
+  border-color: rgba(186, 230, 253, 0.4) !important;
+}
+
+.edit-container :deep(.ant-input-show-count-suffix),
+.edit-container :deep(.ant-input-textarea-show-count::after) {
+  color: var(--ae-text-muted);
+}
+
+.edit-container :deep(.ant-input-number) {
+  border-radius: 12px;
 }
 
 .cover-preview {
   margin-top: 12px;
-  padding: 12px;
-  border: 1px solid #e8e8e8;
-  border-radius: 6px;
-  background: #fafafa;
+  padding: 14px;
+  border: 1px solid rgba(186, 230, 253, 0.55);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(240, 249, 255, 0.9), rgba(236, 253, 245, 0.85));
+}
+
+.cover-preview :deep(.ant-image) {
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.12);
 }
 
 .form-tip {
   font-size: 12px;
-  color: #999;
-  margin-top: 4px;
+  color: var(--ae-text-muted);
+  margin-top: 6px;
+  line-height: 1.5;
 }
 
-:deep(.ant-card-head) {
-  background: #fafafa;
+/* 操作按钮 */
+.edit-container :deep(.ant-form-item:last-child) {
+  margin-bottom: 0;
+  padding-top: 8px;
 }
 
-:deep(.ant-descriptions-item-label) {
-  background: #fafafa;
+.edit-container :deep(.ant-btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  height: 38px;
+  border-radius: 999px;
   font-weight: 500;
+  padding-inline: 20px;
+}
+
+.edit-container :deep(.ant-btn-primary) {
+  border: none !important;
+  background: linear-gradient(145deg, #38bdf8, #2dd4bf) !important;
+  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.28);
+}
+
+.edit-container :deep(.ant-btn-primary:hover:not(:disabled)) {
+  background: linear-gradient(145deg, #0ea5e9, #14b8a6) !important;
+}
+
+.edit-container :deep(.ant-btn-default) {
+  color: var(--ae-teal-soft) !important;
+  background: #fff !important;
+  border: 1px solid var(--ae-border) !important;
+}
+
+.edit-container :deep(.ant-btn-default:hover) {
+  color: var(--ae-teal) !important;
+  border-color: rgba(110, 231, 183, 0.55) !important;
+  background: rgba(240, 253, 250, 0.95) !important;
+}
+
+.edit-container :deep(.ant-btn-link) {
+  color: var(--ae-teal-soft) !important;
+  height: auto;
+  padding: 4px 12px;
+}
+
+.edit-container :deep(.ant-btn-link:hover) {
+  color: var(--ae-teal) !important;
+  background: rgba(224, 242, 254, 0.55);
+  border-radius: 8px;
+}
+
+/* 应用信息描述列表 */
+.edit-container :deep(.ant-descriptions-bordered .ant-descriptions-view) {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(186, 230, 253, 0.55);
+}
+
+.edit-container :deep(.ant-descriptions-item-label) {
+  background: rgba(224, 242, 254, 0.45) !important;
+  color: var(--ae-text-muted);
+  font-weight: 500;
+  border-color: rgba(186, 230, 253, 0.45) !important;
+}
+
+.edit-container :deep(.ant-descriptions-item-content) {
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--ae-text);
+  border-color: rgba(186, 230, 253, 0.45) !important;
+}
+
+.edit-container :deep(.ant-descriptions-row) {
+  border-color: rgba(186, 230, 253, 0.45) !important;
+}
+
+.edit-container :deep(.user-info .user-name) {
+  color: var(--ae-text);
+  font-weight: 500;
+}
+
+.edit-container :deep(.user-info .ant-avatar) {
+  border: 2px solid rgba(125, 211, 252, 0.45);
+}
+
+@media (max-width: 768px) {
+  #appEditPage {
+    padding: 14px 14px 32px;
+  }
+
+  .page-header {
+    padding: 14px 16px;
+  }
+
+  .page-header h1 {
+    font-size: 18px;
+  }
+
+  .edit-container :deep(.ant-card-body) {
+    padding: 16px 14px 20px;
+  }
+
+  .edit-container :deep(.ant-descriptions) {
+    overflow-x: auto;
+  }
 }
 </style>
