@@ -1,0 +1,76 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://{服务器IP地址}:{MySQL端口默认3306}/{数据库名}?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: { 你设置的密码 }
+  data:
+    redis:
+      host: { 服务器IP地址 }
+      port: { redis端口默认6379 }
+      password: { 你设置的密码 }
+      database: 0
+      ttl: 3600
+
+mybatis-flex:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+langchain4j:
+  open-ai:
+    chat-model:
+      base-url: https://api.deepseek.com
+      api-key: { 你的API KEY }
+      model-name: deepseek-v4-flash
+      max-tokens: 16384 # 16k tokens
+      #      strict-json-schema: true
+      #      response-format: json_object
+      log-requests: true
+      log-responses: true
+      max-retries: 1
+    streaming-chat-model:
+      base-url: https://api.deepseek.com
+      api-key: { 你的API KEY }
+      model-name: deepseek-v4-flash
+      max-tokens: 16384 # 16k tokens
+      temperature: 0.1
+      log-requests: true
+      log-responses: true
+      max-retries: 1
+    # 推理 AI 模型配置（用于复杂的推理任务）
+    reasoning-streaming-chat-model:
+      base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+      api-key: { 你的API KEY }
+      model-name: qwen3-vl-235b-a22b-thinking
+      max-tokens: 32768
+      temperature: 0.1
+      log-requests: true
+      log-responses: true
+    # 智能路由 AI 模型配置（用于简单的分类任务）
+    routing-chat-model:
+      base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+      api-key: { 你的API KEY }
+      model-name: qwen-turbo
+      max-tokens: 64
+      log-requests: true
+      log-responses: true
+
+# 添加 COS 对象存储配置（需要从腾讯云获取）
+cos:
+  client:
+    host: { 你的腾讯云COS地址 }
+    secretId: { 你的secretId }
+    secretKey: { 你的secretKey }
+    region: {你的腾讯云COS地区，例如ap-beijing}
+    bucket: { 你的bucket名称 }
+
+# Pexels 图片搜索配置
+pexels:
+  api-key: { 你的API KEY }
+
+## 如果用deep seek报错 用阿里云 DashScope
+aliyun:
+  dashscope:
+    base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    api-key: { 你的API KEY }
+    image-model: wan2.2-t2i-flash
