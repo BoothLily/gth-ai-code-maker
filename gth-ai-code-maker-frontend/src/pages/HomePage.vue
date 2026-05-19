@@ -167,13 +167,8 @@ onMounted(() => {
 
       <!-- 用户提示词输入框 -->
       <div class="input-section">
-        <a-textarea
-          v-model:value="userPrompt"
-          placeholder="帮我创建个人博客网站"
-          :rows="4"
-          :maxlength="1000"
-          class="prompt-input"
-        />
+        <a-textarea v-model:value="userPrompt" placeholder="帮我创建个人博客网站" :rows="4" :maxlength="1000"
+          class="prompt-input" />
         <div class="input-actions">
           <a-button type="primary" size="large" @click="createApp" :loading="creating">
             <template #icon>
@@ -184,7 +179,7 @@ onMounted(() => {
       </div>
 
       <!-- 快捷按钮 -->
-      <div class="quick-actions">
+      <!-- <div class="quick-actions">
         <a-button
           type="default"
           @click="
@@ -221,29 +216,18 @@ onMounted(() => {
           "
           >作品展示网站</a-button
         >
-      </div>
+      </div> -->
 
       <!-- 我的作品 -->
       <div class="section">
         <h2 class="section-title">我的作品</h2>
         <div class="app-grid">
-          <AppCard
-            v-for="app in myApps"
-            :key="app.id"
-            :app="app"
-            @view-chat="viewChat"
-            @view-work="viewWork"
-          />
+          <AppCard v-for="app in myApps" :key="app.id" :app="app" @view-chat="viewChat" @view-work="viewWork" />
         </div>
         <div class="pagination-wrapper">
-          <a-pagination
-            v-model:current="myAppsPage.current"
-            v-model:page-size="myAppsPage.pageSize"
-            :total="myAppsPage.total"
-            :show-size-changer="false"
-            :show-total="(total: number) => `共 ${total} 个应用`"
-            @change="loadMyApps"
-          />
+          <a-pagination v-model:current="myAppsPage.current" v-model:page-size="myAppsPage.pageSize"
+            :total="myAppsPage.total" :show-size-changer="false" :show-total="(total: number) => `共 ${total} 个应用`"
+            @change="loadMyApps" />
         </div>
       </div>
 
@@ -251,24 +235,13 @@ onMounted(() => {
       <div class="section">
         <h2 class="section-title">精选案例</h2>
         <div class="featured-grid">
-          <AppCard
-            v-for="app in featuredApps"
-            :key="app.id"
-            :app="app"
-            :featured="true"
-            @view-chat="viewChat"
-            @view-work="viewWork"
-          />
+          <AppCard v-for="app in featuredApps" :key="app.id" :app="app" :featured="true" @view-chat="viewChat"
+            @view-work="viewWork" />
         </div>
         <div class="pagination-wrapper">
-          <a-pagination
-            v-model:current="featuredAppsPage.current"
-            v-model:page-size="featuredAppsPage.pageSize"
-            :total="featuredAppsPage.total"
-            :show-size-changer="false"
-            :show-total="(total: number) => `共 ${total} 个案例`"
-            @change="loadFeaturedApps"
-          />
+          <a-pagination v-model:current="featuredAppsPage.current" v-model:page-size="featuredAppsPage.pageSize"
+            :total="featuredAppsPage.total" :show-size-changer="false" :show-total="(total: number) => `共 ${total} 个案例`"
+            @change="loadFeaturedApps" />
         </div>
       </div>
     </div>
@@ -325,21 +298,21 @@ onMounted(() => {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    520px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    rgba(125, 211, 252, 0.22) 0%,
-    rgba(110, 231, 183, 0.1) 45%,
-    transparent 75%
-  );
+  background: radial-gradient(520px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      rgba(125, 211, 252, 0.22) 0%,
+      rgba(110, 231, 183, 0.1) 45%,
+      transparent 75%);
   pointer-events: none;
   animation: softGlow 10s ease-in-out infinite alternate;
 }
 
 @keyframes dotDrift {
+
   0%,
   100% {
     transform: translate(0, 0);
   }
+
   50% {
     transform: translate(3px, -3px);
   }
@@ -349,6 +322,7 @@ onMounted(() => {
   0% {
     opacity: 0.45;
   }
+
   100% {
     opacity: 0.85;
   }
@@ -380,12 +354,10 @@ onMounted(() => {
   width: min(720px, 92vw);
   height: 280px;
   transform: translate(-50%, -55%);
-  background: radial-gradient(
-    ellipse at center,
-    rgba(255, 255, 255, 0.95) 0%,
-    rgba(224, 247, 250, 0.6) 45%,
-    transparent 72%
-  );
+  background: radial-gradient(ellipse at center,
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(224, 247, 250, 0.6) 45%,
+      transparent 72%);
   border-radius: 50%;
   pointer-events: none;
   animation: heroBreath 8s ease-in-out infinite alternate;
@@ -396,6 +368,7 @@ onMounted(() => {
     opacity: 0.7;
     transform: translate(-50%, -55%) scale(0.98);
   }
+
   100% {
     opacity: 1;
     transform: translate(-50%, -55%) scale(1.02);
@@ -410,13 +383,11 @@ onMounted(() => {
   letter-spacing: 0.02em;
   position: relative;
   z-index: 2;
-  background: linear-gradient(
-    120deg,
-    #0d9488 0%,
-    #0891b2 35%,
-    #38bdf8 65%,
-    #2dd4bf 100%
-  );
+  background: linear-gradient(120deg,
+      #0d9488 0%,
+      #0891b2 35%,
+      #38bdf8 65%,
+      #2dd4bf 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -426,10 +397,12 @@ onMounted(() => {
 }
 
 @keyframes titleFlow {
+
   0%,
   100% {
     background-position: 0% center;
   }
+
   50% {
     background-position: 100% center;
   }
