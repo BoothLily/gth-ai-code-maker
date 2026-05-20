@@ -2,7 +2,7 @@
   <a-layout-footer class="footer">
     <div class="footer-content">
       <p class="copyright">
-        <a href="" target="_blank" rel="noopener noreferrer" class="author-link">
+        <a href="http://gth8.site" target="_blank" rel="noopener noreferrer" class="author-link">
           网站作者 - gth
         </a>
       </p>
@@ -28,11 +28,9 @@
   padding: 18px 28px !important;
   margin-top: 0;
   line-height: normal;
-  background: linear-gradient(
-    0deg,
-    rgba(240, 249, 255, 0.92) 0%,
-    rgba(255, 255, 255, 0.9) 100%
-  ) !important;
+  background: linear-gradient(0deg,
+      rgba(240, 249, 255, 0.92) 0%,
+      rgba(255, 255, 255, 0.9) 100%) !important;
   backdrop-filter: blur(16px) saturate(1.2);
   border-top: 1px solid rgba(186, 230, 253, 0.65);
   box-shadow: 0 -4px 24px rgba(56, 189, 248, 0.06);
