@@ -1,9 +1,10 @@
 import axios from 'axios'
 import { message } from 'ant-design-vue'
+import { API_BASE_URL } from '@/config/env'
 
-// 创建 Axios 实例
+// 创建 Axios 实例（开发/生产通过 .env 中的 VITE_API_BASE_URL 配置）
 const myAxios = axios.create({
-  baseURL: 'http://localhost:8080/api',
+  baseURL: API_BASE_URL,
   timeout: 60000,
   withCredentials: true,
 })

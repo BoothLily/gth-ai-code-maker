@@ -13,7 +13,11 @@ router.beforeEach(async (to, from, next) => {
   let loginUser = loginUserStore.loginUser
   // 确保页面刷新，首次加载时，能够等后端返回用户信息后再校验权限
   if (firstFetchLoginUser) {
-    await loginUserStore.fetchLoginUser()
+    try {
+      await loginUserStore.fetchLoginUser()
+    } catch {
+      // 忽略首次拉取失败，仍允许进入页面
+    }
     loginUser = loginUserStore.loginUser
     firstFetchLoginUser = false
   }

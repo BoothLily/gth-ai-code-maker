@@ -11,11 +11,15 @@ export const useLoginUserStore = defineStore('loginUser', () => {
     userName: '未登录',
   })
 
-  // 获取登录用户信息
+  // 获取登录用户信息（网络失败时不抛错，避免阻断路由渲染）
   async function fetchLoginUser() {
-    const res = await getLoginUser()
-    if (res.data.code === 0 && res.data.data) {
-      loginUser.value = res.data.data
+    try {
+      const res = await getLoginUser()
+      if (res.data.code === 0 && res.data.data) {
+        loginUser.value = res.data.data
+      }
+    } catch {
+      // 未登录或后端不可达时保持默认态
     }
   }
 
